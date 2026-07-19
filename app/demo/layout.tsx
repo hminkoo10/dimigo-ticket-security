@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import { TicketingProvider } from "@/app/ticketing/TicketingProvider";
+import "@/app/ticketing/ticketing.css";
 
 export const metadata: Metadata = {
-  title: "Live Security Operations",
-  description:
-    "NOVA Commerce 릴리스의 입력, 권한, 공급망, AI 에이전트 통제를 비교 실행하는 Aegis Control 운영 콘솔.",
+  title: "오늘의 공연",
+  description: "공연의 설렘을 가장 가까운 자리에서 만나는 가상 티켓 예매 서비스입니다.",
 };
 
-export default function DemoLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  return children;
+export default function DemoLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <TicketingProvider>{children}</TicketingProvider>;
 }
-

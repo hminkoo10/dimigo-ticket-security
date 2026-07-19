@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --ink-950: #050b13;
-  --ink-900: #07111f;
-  --ink-850: #0a1726;
-  --ink-800: #102033;
-  --paper: #f3f1e8;
-  --paper-muted: #a9b2bd;
-  --signal: #b7ff4a;
-  --signal-strong: #8eea16;
-  --risk: #ff6b5f;
-  --cyan: #66d8ff;
-  --line: rgba(220, 235, 246, 0.14);
-  --app-font-sans: "Pretendard Variable", Pretendard, SUIT, "Noto Sans KR",
-    "Apple SD Gothic Neo", Inter, system-ui, sans-serif;
-  --app-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --ink-950: #020617;
+  --ink-900: #0f172a;
+  --ink-850: #172033;
+  --ink-800: #1e293b;
+  --paper: #ffffff;
+  --paper-muted: #64748b;
+  --signal: #2563eb;
+  --signal-strong: #1d4ed8;
+  --risk: #dc2626;
+  --cyan: #0284c7;
+  --line: rgba(15, 23, 42, 0.12);
+  --app-font-sans: "Noto Sans KR Variable", "Noto Sans KR",
+    "Apple SD Gothic Neo", system-ui, sans-serif;
+  --app-font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --font-geist-sans: var(--app-font-sans);
   --font-geist-mono: var(--app-font-mono);
 }
 
 @theme inline {
-  --color-background: #f7f5ef;
-  --color-foreground: #20242a;
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
   --font-sans: var(--app-font-sans);
   --font-mono: var(--app-font-mono);
 }
@@ -34,8 +34,8 @@ html,
 body {
   min-height: 100%;
   margin: 0;
-  background: #f7f5ef;
-  color: #20242a;
+  background: #f8fafc;
+  color: #0f172a;
   font-family: var(--app-font-sans);
   text-rendering: geometricPrecision;
 }
@@ -53,12 +53,12 @@ a {
 }
 
 ::selection {
-  background: #dfe8f4;
-  color: #20242a;
+  background: #dbeafe;
+  color: #0f172a;
 }
 
 :focus-visible {
-  outline: 2px solid #315f88;
+  outline: 2px solid #2563eb;
   outline-offset: 3px;
 }
 

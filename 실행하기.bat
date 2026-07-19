@@ -3,13 +3,13 @@ chcp 65001 >nul
 cd /d "%~dp0"
 
 if not exist "node_modules" (
-  echo [Aegis Control] 최초 실행 환경을 준비합니다...
+  echo [루미나 티켓] 최초 실행 환경을 준비합니다...
   call npm install --no-audit --no-fund
   if errorlevel 1 goto :error
 )
 
-echo [Aegis Control] 발표 서버를 시작합니다.
-start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://localhost:3000/'"
+echo [루미나 티켓] 발표와 보안 실습 서버를 시작합니다.
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://localhost:3000/'; Start-Process 'http://localhost:3000/demo/?lab=1'"
 call npm run dev
 goto :eof
 
