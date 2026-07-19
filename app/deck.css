@@ -1240,6 +1240,10 @@ a:focus-visible {
   background: var(--danger);
 }
 
+.ticket-risk-card:first-child::before {
+  background: var(--primary);
+}
+
 .ticket-risk-card header,
 .session-risk-card header {
   display: flex;
@@ -1268,7 +1272,8 @@ a:focus-visible {
   letter-spacing: -0.035em;
 }
 
-.ticket-input {
+.ticket-input,
+.ticket-state {
   display: grid;
   grid-template-columns: 88px 1fr;
   align-items: center;
@@ -1277,11 +1282,20 @@ a:focus-visible {
   background: var(--paper);
 }
 
-.ticket-input span {
+.ticket-input span,
+.ticket-state span {
   padding: 0 14px;
   color: var(--muted);
   font-size: 12px;
   font-weight: 650;
+}
+
+.ticket-state strong {
+  min-width: 0;
+  padding: 0 14px;
+  border-left: 1px solid var(--line);
+  color: var(--primary);
+  font-size: 13px;
 }
 
 .ticket-input code {
@@ -1314,6 +1328,14 @@ a:focus-visible {
   color: var(--danger);
 }
 
+.ticket-result .safe-text {
+  color: var(--success);
+}
+
+.ticket-risk-card:first-child .ticket-result {
+  background: var(--success-soft);
+}
+
 .ticket-risk-card p {
   margin: 17px 0 0;
   color: var(--muted);
@@ -1322,8 +1344,7 @@ a:focus-visible {
 }
 
 .ticket-risk-card p code,
-.session-risk-card > code,
-.session-risk-card small {
+.session-risk-card > code {
   font-family: var(--mono);
 }
 
@@ -1401,6 +1422,16 @@ a:focus-visible {
   line-height: 1.5;
 }
 
+.session-claim {
+  margin-top: clamp(24px, 4vh, 42px);
+  padding: 15px;
+  background: var(--paper);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
 .session-risk-card p {
   margin: 18px 0 12px;
   font-size: 14px;
@@ -1412,6 +1443,7 @@ a:focus-visible {
 .session-risk-card small {
   margin-top: auto;
   color: var(--muted);
+  font-family: var(--sans);
   font-size: 11px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -2386,7 +2418,8 @@ a:focus-visible {
   border: 1px solid rgba(37, 99, 235, 0.38);
   border-top: 0;
   color: var(--forest);
-  font-size: 22px;
+  font-size: 12px;
+  font-weight: 700;
   line-height: 42px;
   text-align: center;
 }
@@ -2431,6 +2464,16 @@ a:focus-visible {
 .final-manifesto em {
   color: var(--forest);
   font-style: normal;
+}
+
+.final-insight {
+  max-width: 440px;
+  display: block;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: keep-all;
 }
 
 .final-manifesto > div {
@@ -2809,7 +2852,8 @@ a:focus-visible {
     font-size: 21px;
   }
 
-  .ticket-input {
+  .ticket-input,
+  .ticket-state {
     grid-template-columns: 76px 1fr;
   }
 
@@ -2819,7 +2863,8 @@ a:focus-visible {
     flex-direction: column;
   }
 
-  .session-risk-card > code {
+  .session-risk-card > code,
+  .session-claim {
     margin-top: 20px;
   }
 

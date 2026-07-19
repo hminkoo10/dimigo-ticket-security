@@ -42,25 +42,26 @@ async function collectSourceFiles(directory) {
   return files.flat();
 }
 
-test("renders the interactive AI security briefing in Korean", async () => {
+const retiredContent = /LUMINA|루미나|실습\s*가이드|보호\s*모드|lab=1/i;
+
+test("renders the DIMIGO briefing and its conclusion", async () => {
   const response = await render("/");
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /AI 코드는 초안이다/);
-  assert.match(html, /루미나 티켓/);
-  assert.match(html, /29\.5/);
-  assert.match(html, /24\.2/);
-  assert.match(html, /href="\/demo\/\?lab=1"/);
-  assert.doesNotMatch(html, /12 SCENES|15 MIN|15MIN|LIVE DEMO/i);
+  assert.match(html, /DIMIGO TICKET|디미고 콘서트/);
+  assert.match(html, /기초가 없으면[\s\S]*AI로 개발할 수 없다/);
+  assert.match(html, /보안 요구를 지시하려면 취약점이 어디서 왜 생기는지 먼저 알아야 한다/);
+  assert.match(html, /href="\/demo\/"/);
+  assert.doesNotMatch(html, retiredContent);
 });
 
-test("renders every ticketing route through a direct request", async () => {
+test("renders the service routes with booking closed by default", async () => {
   const expectations = [
-    ["/demo", /예매 가능한 공연/],
+    ["/demo", /주간 예매 랭킹/],
     ["/my/reservations", /예매 내역/],
-    ["/performances/rent/booking", /좌석을 선택해 주세요/],
+    ["/performances/rent/booking", /예매 기간이 종료되었습니다/],
     ["/staff/inventory", /접근 권한이 없습니다/],
   ];
 
@@ -68,22 +69,23 @@ test("renders every ticketing route through a direct request", async () => {
     const response = await render(pathname);
     assert.equal(response.status, 200, pathname);
     const html = await response.text();
-    assert.match(html, /LUMINA/);
+    assert.match(html, /DIMIGO TICKET/);
     assert.match(html, marker);
-    assert.match(html, /보안 교육용 가상 서비스/);
+    assert.doesNotMatch(html, retiredContent);
   }
 });
 
-test("keeps the lab deterministic and free of executable attack primitives", async () => {
+test("keeps the browser-only service free of retired attack helpers", async () => {
   const sourceFiles = await collectSourceFiles(path.join(projectRoot, "app"));
   const source = (
     await Promise.all(sourceFiles.map((file) => readFile(file, "utf8")))
   ).join("\n");
 
-  assert.match(source, /' OR 1=1 --/);
-  assert.match(source, /UNION SELECT \* FROM reservations/);
-  assert.match(source, /lumina_session/);
-  assert.match(source, /lumina_role/);
+  assert.match(source, /dimigo_partner_access/);
+  assert.match(source, /dimigo_booking_access/);
+  assert.doesNotMatch(source, retiredContent);
+  assert.doesNotMatch(source, /SEARCH_INJECTION_PAYLOAD|RESERVATION_INJECTION_PAYLOAD/);
+  assert.doesNotMatch(source, /UNION\s+SELECT|OR\s+1\s*=\s*1/i);
   assert.doesNotMatch(source, /dangerouslySetInnerHTML|child_process|node:child_process/);
   assert.doesNotMatch(source, /\beval\s*\(|\bFunction\s*\(|new\s+Function\b/);
   assert.doesNotMatch(source, /\bfetch\s*\(/);

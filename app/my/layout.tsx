@@ -4,7 +4,7 @@ import "@/app/ticketing/ticketing.css";
 
 export const metadata: Metadata = {
   title: "예매 내역",
-  description: "루미나 티켓의 가상 예매 내역 조회 화면입니다.",
+  description: "디미고 티켓의 예매 내역과 좌석 정보를 확인합니다.",
 };
 
 export default function MyLayout({ children }: Readonly<{ children: React.ReactNode }>) {

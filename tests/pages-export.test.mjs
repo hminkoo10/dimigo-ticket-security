@@ -19,12 +19,12 @@ async function filesBelow(directory) {
   return nested.flat();
 }
 
-test("exports direct-entry HTML for the deck and four lab routes", async () => {
+test("exports direct-entry HTML for the DIMIGO service", async () => {
   const pages = [
-    ["index.html", /AI 코드는 초안이다/],
-    ["demo/index.html", /예매 가능한 공연/],
+    ["index.html", /DIMIGO TICKET|디미고 콘서트/],
+    ["demo/index.html", /주간 예매 랭킹/],
     ["my/reservations/index.html", /예매 내역/],
-    ["performances/rent/booking/index.html", /좌석을 선택해 주세요/],
+    ["performances/rent/booking/index.html", /예매 기간이 종료되었습니다/],
     ["staff/inventory/index.html", /접근 권한이 없습니다/],
   ];
 
@@ -43,7 +43,7 @@ test("exports direct-entry HTML for the deck and four lab routes", async () => {
   }
 });
 
-test("bundles the Korean variable font and base-path-aware links", async () => {
+test("bundles the Korean font and base-path-aware DIMIGO assets", async () => {
   const files = await filesBelow(outputRoot);
   const fontFiles = files.filter((file) => /noto-sans-kr.*\.woff2$/i.test(file));
   assert.ok(fontFiles.length > 0, "Noto Sans KR WOFF2 files must be emitted");
@@ -55,7 +55,7 @@ test("bundles the Korean variable font and base-path-aware links", async () => {
 
   const rootHtml = await readFile(path.join(outputRoot, "index.html"), "utf8");
   if (basePath) {
-    assert.ok(rootHtml.includes(`href="${basePath}/demo/?lab=1"`));
-    assert.ok(rootHtml.includes(`${basePath}/og-cool.png`));
+    assert.ok(rootHtml.includes(`href="${basePath}/demo/"`));
+    assert.ok(rootHtml.includes(`${basePath}/og-dimigo.png`));
   }
 });

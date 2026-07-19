@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const description =
-  "AI 생성 코드의 위험과 검증 흐름을 살펴보고, 루미나 티켓에서 네 가지 보안 취약점을 안전하게 실습합니다.";
+  "AI 생성 코드의 검증 흐름과 디미고 콘서트 예매 서비스의 관계자 접근 경계를 살펴봅니다.";
 
 function normalizeBasePath(value: string | undefined) {
   const trimmed = value?.trim().replace(/^\/+|\/+$/g, "") ?? "";
@@ -24,12 +24,12 @@ export const revalidate = false;
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
-    default: "AI 코드는 초안이다 | 루미나 티켓 보안 실습",
-    template: "%s | 루미나 티켓",
+    default: "지식이 있어야 개발할 수 있다 | DIMIGO TICKET",
+    template: "%s | DIMIGO TICKET",
   },
   description,
-  applicationName: "루미나 티켓 보안 실습",
-  keywords: ["AI 생성 코드", "SQL Injection", "쿠키 보안", "세션 보안"],
+  applicationName: "DIMIGO TICKET",
+  keywords: ["AI 생성 코드", "디미고", "콘서트 예매", "인증 보안", "세션 보안"],
   icons: {
     icon: publicAssetUrl("/favicon.svg"),
     shortcut: publicAssetUrl("/favicon.svg"),
@@ -37,24 +37,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: "AI 코드는 초안이다",
+    title: "지식이 있어야 개발할 수 있다",
     description,
-    siteName: "루미나 티켓 보안 실습",
+    siteName: "DIMIGO TICKET",
     locale: "ko_KR",
     images: [
       {
-        url: publicAssetUrl("/og-cool.png"),
+        url: publicAssetUrl("/og-dimigo.png"),
         width: 1536,
         height: 1024,
-        alt: "AI 코드는 초안이다 — 루미나 티켓 보안 실습",
+        alt: "디미고 티켓 콘서트와 AI 개발 기초 지식 발표",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI 코드는 초안이다",
+    title: "지식이 있어야 개발할 수 있다",
     description,
-    images: [publicAssetUrl("/og-cool.png")],
+    images: [publicAssetUrl("/og-dimigo.png")],
   },
 };
 

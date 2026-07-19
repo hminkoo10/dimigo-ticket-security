@@ -2,7 +2,7 @@ export type Performance = {
   id: string;
   title: string;
   subtitle: string;
-  category: "연극" | "클래식" | "무용" | "뮤지컬" | "리허설";
+  category: "콘서트" | "연극" | "클래식" | "무용" | "뮤지컬" | "리허설";
   dateLabel: string;
   venue: string;
   priceFrom: number;
@@ -32,11 +32,11 @@ export type TicketMember = {
 export const performances: Performance[] = [
   {
     id: "perf_night_museum",
-    title: "밤의 미술관",
-    subtitle: "빛이 사라진 전시장에서 시작되는 한 편의 연극",
-    category: "연극",
+    title: "DIMIGO LIVE : BLUE HOUR",
+    subtitle: "도시의 푸른 밤을 채우는 단독 라이브 콘서트",
+    category: "콘서트",
     dateLabel: "2026. 07. 26 — 08. 16",
-    venue: "아르떼 스페이스 1관",
+    venue: "디미고 아레나",
     priceFrom: 44000,
     artClass: "art-blue",
     status: "published",
@@ -48,7 +48,7 @@ export const performances: Performance[] = [
     subtitle: "여름밤을 채우는 피아노와 오케스트라의 대화",
     category: "클래식",
     dateLabel: "2026. 08. 02",
-    venue: "루미나 콘서트홀",
+    venue: "디미고 아트홀",
     priceFrom: 55000,
     artClass: "art-cobalt",
     status: "published",
@@ -84,7 +84,7 @@ export const performances: Performance[] = [
     subtitle: "공개 전 무대 점검용 비공개 일정",
     category: "리허설",
     dateLabel: "2026. 07. 24",
-    venue: "아르떼 스페이스 1관",
+    venue: "디미고 아레나",
     priceFrom: 0,
     artClass: "art-slate",
     status: "hidden",
@@ -100,29 +100,29 @@ export const members: TicketMember[] = [
 
 export const reservations: Reservation[] = [
   {
-    bookingNumber: "LM-240731",
+    bookingNumber: "DM-240731",
     memberId: "member_102",
     memberName: "한서윤",
-    performanceTitle: "밤의 미술관",
+    performanceTitle: "DIMIGO LIVE : BLUE HOUR",
     dateLabel: "2026. 07. 26 (일) 19:00",
-    venue: "아르떼 스페이스 1관",
+    venue: "디미고 아레나",
     seats: ["R석 A열 11번"],
     amount: 77000,
     status: "예매 완료",
   },
   {
-    bookingNumber: "LM-882104",
+    bookingNumber: "DM-882104",
     memberId: "member_880",
     memberName: "조하린",
     performanceTitle: "블루 랩소디",
     dateLabel: "2026. 08. 02 (일) 18:00",
-    venue: "루미나 콘서트홀",
+    venue: "디미고 아트홀",
     seats: ["S석 B열 7번", "S석 B열 8번"],
     amount: 110000,
     status: "예매 완료",
   },
   {
-    bookingNumber: "LM-417090",
+    bookingNumber: "DM-417090",
     memberId: "member_417",
     memberName: "윤도겸",
     performanceTitle: "움직이는 선",
