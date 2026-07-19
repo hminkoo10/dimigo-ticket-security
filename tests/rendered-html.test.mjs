@@ -63,6 +63,10 @@ test("keeps attack demonstrations inside deterministic UI state", async () => {
   assert.match(deck, /ArrowLeft/);
   assert.match(deck, /ArrowRight/);
   assert.match(deck, /requestFullscreen/);
+  assert.doesNotMatch(
+    deck,
+    /12 SCENES|15 MIN|15MIN|LIVE DEMO|LIVE OPERATION|PROD MIRROR/i,
+  );
   assert.match(demo, /CVE-2024-42461/);
   assert.match(demo, /LIVE SBOM/);
   assert.match(demo, /LLM01:2025/);

@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "ko_KR",
       images: [
         {
-          url: new URL("/og.png", origin),
+          url: new URL("/og-light.png", origin),
           width: 1536,
           height: 1024,
           alt: "AI 코드는 초안이다 — 생성, 검증, 수정, 재검증",
@@ -49,14 +49,14 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "AI 코드는 초안이다",
       description,
-      images: [new URL("/og.png", origin)],
+      images: [new URL("/og-light.png", origin)],
     },
   };
 }
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#07111f",
+  colorScheme: "light",
+  themeColor: "#f7f5ef",
 };
 
 export default function RootLayout({

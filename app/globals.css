@@ -20,8 +20,8 @@
 }
 
 @theme inline {
-  --color-background: var(--ink-900);
-  --color-foreground: var(--paper);
+  --color-background: #f7f5ef;
+  --color-foreground: #20242a;
   --font-sans: var(--app-font-sans);
   --font-mono: var(--app-font-mono);
 }
@@ -34,8 +34,8 @@ html,
 body {
   min-height: 100%;
   margin: 0;
-  background: var(--ink-900);
-  color: var(--paper);
+  background: #f7f5ef;
+  color: #20242a;
   font-family: var(--app-font-sans);
   text-rendering: geometricPrecision;
 }
@@ -53,12 +53,12 @@ a {
 }
 
 ::selection {
-  background: var(--signal);
-  color: var(--ink-950);
+  background: #dfe8f4;
+  color: #20242a;
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal);
+  outline: 2px solid #315f88;
   outline-offset: 3px;
 }
 
