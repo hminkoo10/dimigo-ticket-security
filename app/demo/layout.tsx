@@ -3,7 +3,7 @@ import { TicketingProvider } from "@/app/ticketing/TicketingProvider";
 import "@/app/ticketing/ticketing.css";
 
 export const metadata: Metadata = {
-  title: "콘서트·공연 예매",
+  title: "콘서트",
   description: "콘서트와 공연의 티켓 오픈 소식을 빠르게 만나는 디미고 티켓입니다.",
 };
 

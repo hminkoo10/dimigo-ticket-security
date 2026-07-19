@@ -8,8 +8,8 @@ if not exist "node_modules" (
   if errorlevel 1 goto :error
 )
 
-echo [DIMIGO TICKET] 콘서트 예매 서비스를 시작합니다.
-start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://localhost:3000/demo/'"
+echo [DIMIGO TICKET] 발표와 콘서트 예매 서비스를 시작합니다.
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://localhost:3000/'; Start-Process 'http://localhost:3000/demo/'"
 call npm run dev
 goto :eof
 

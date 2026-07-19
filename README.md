@@ -4,10 +4,14 @@ AI 생성 코드의 검증 필요성을 설명하는 HTML 발표와 실제 콘�
 
 ## 서비스 구조
 
-- `/demo/`: 디미고 콘서트 홈과 공연 검색
-- `/my/reservations/`: 로그인 사용자의 예매 내역 조회
-- `/performances/rent/booking/`: 공연 예매 상태와 좌석 정보
 - `/`: AI 생성 코드 보안 발표
+- `/demo/`: 디미고 티켓 홈과 공연 검색
+- `/performances/`: 전체 공연 목록
+- `/performances/rent/`: 콘서트 상세와 관람 안내
+- `/performances/rent/booking/`: 공연 예매 상태와 좌석 정보
+- `/club/`: 팬클럽·멤버십 안내
+- `/my/reservations/`: 로그인 사용자의 예매 내역 조회
+- `/staff/inventory/`: 관계자 좌석 재고 화면
 
 시연 상태는 쿠키와 브라우저 저장소 안에서만 처리됩니다. 실제 데이터베이스, 결제, 외부 API, 운영체제 명령 또는 외부 네트워크를 사용하지 않습니다.
 
@@ -20,7 +24,7 @@ npm ci
 npm run dev
 ```
 
-브라우저에서 <http://localhost:3000/demo/>을 엽니다. Windows에서는 `실행하기.bat`를 더블클릭해 같은 화면을 바로 열 수 있습니다.
+브라우저에서 발표 <http://localhost:3000/>과 서비스 <http://localhost:3000/demo/>를 엽니다. Windows에서는 `실행하기.bat`를 더블클릭하면 두 화면이 함께 열립니다.
 
 ## 검사
 
@@ -43,4 +47,4 @@ node --test tests/pages-export.test.mjs
 
 저장소의 **Settings → Pages → Source**를 **GitHub Actions**로 선택합니다. `main` 브랜치에 push하거나 `Deploy to GitHub Pages` 워크플로를 수동 실행하면 `.github/workflows/deploy-pages.yml`이 `out/` 정적 사이트를 배포합니다.
 
-워크플로는 GitHub가 제공하는 사이트 URL과 저장소 하위 경로를 빌드에 자동 반영합니다. 일반 `npm run build`는 기존 Sites/Cloudflare 구성을 유지하고, `npm run build:pages`만 Next.js 정적 export를 사용합니다.
+워크플로는 GitHub가 제공하는 사이트 URL과 저장소 하위 경로를 빌드에 자동 반영합니다. 모든 공개 경로와 내부 링크도 해당 하위 경로 아래에 정적으로 생성됩니다. 일반 `npm run build`는 기존 Sites/Cloudflare 구성을 유지하고, `npm run build:pages`만 Next.js 정적 export를 사용합니다.

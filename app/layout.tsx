@@ -17,6 +17,7 @@ const siteUrl = new URL(
 );
 const publicAssetUrl = (path: string) =>
   new URL(`${basePath}${path}`, siteUrl.origin);
+const localAssetPath = (path: string) => `${basePath}${path}`;
 
 export const dynamic = "force-static";
 export const revalidate = false;
@@ -30,10 +31,6 @@ export const metadata: Metadata = {
   description,
   applicationName: "DIMIGO TICKET",
   keywords: ["AI 생성 코드", "디미고", "콘서트 예매", "인증 보안", "세션 보안"],
-  icons: {
-    icon: publicAssetUrl("/favicon.svg"),
-    shortcut: publicAssetUrl("/favicon.svg"),
-  },
   openGraph: {
     type: "website",
     url: siteUrl,
@@ -70,6 +67,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
+      <head>
+        <link rel="icon" href={localAssetPath("/favicon.svg")} />
+        <link rel="shortcut icon" href={localAssetPath("/favicon.svg")} />
+      </head>
       <body>{children}</body>
     </html>
   );

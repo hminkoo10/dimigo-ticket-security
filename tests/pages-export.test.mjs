@@ -22,9 +22,12 @@ async function filesBelow(directory) {
 test("exports direct-entry HTML for the DIMIGO service", async () => {
   const pages = [
     ["index.html", /DIMIGO TICKET|디미고 콘서트/],
-    ["demo/index.html", /주간 예매 랭킹/],
-    ["my/reservations/index.html", /예매 내역/],
+    ["demo/index.html", /인기 티켓/],
+    ["performances/index.html", /전체 공연/],
+    ["performances/rent/index.html", /공연 정보[\s\S]*DIMIGO LIVE : BLUE HOUR/],
     ["performances/rent/booking/index.html", /예매 기간이 종료되었습니다/],
+    ["club/index.html", /DIMIGO CLUB/],
+    ["my/reservations/index.html", /예매 확인/],
     ["staff/inventory/index.html", /접근 권한이 없습니다/],
   ];
 
@@ -34,10 +37,19 @@ test("exports direct-entry HTML for the DIMIGO service", async () => {
     const html = await readFile(target, "utf8");
     assert.match(html, /<html lang="ko"/);
     assert.match(html, marker);
+    if (relativePath !== "index.html") {
+      assert.match(html, /보안 교육용 가상 서비스[\s\S]*합성 데이터/);
+    }
     if (basePath) {
       assert.match(
         html,
         new RegExp(`${basePath.replaceAll("/", "\\/")}\/(?:_next\/static|assets)\/`),
+      );
+      const escapedBasePath = basePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      assert.doesNotMatch(
+        html,
+        new RegExp(`\\b(?:href|src)="\\/(?!${escapedBasePath.slice(1)}(?:\\/|"))`),
+        `${relativePath} contains a root-relative asset or link outside ${basePath}`,
       );
     }
   }
@@ -56,6 +68,20 @@ test("bundles the Korean font and base-path-aware DIMIGO assets", async () => {
   const rootHtml = await readFile(path.join(outputRoot, "index.html"), "utf8");
   if (basePath) {
     assert.ok(rootHtml.includes(`href="${basePath}/demo/"`));
+    assert.ok(rootHtml.includes(`href="${basePath}/favicon.svg"`));
     assert.ok(rootHtml.includes(`${basePath}/og-dimigo.png`));
+
+    const demoHtml = await readFile(path.join(outputRoot, "demo", "index.html"), "utf8");
+    for (const route of [
+      "/performances/",
+      "/performances/rent/",
+      "/club/",
+      "/my/reservations/",
+    ]) {
+      assert.ok(
+        demoHtml.includes(`href="${basePath}${route}"`),
+        `missing base-path-aware link to ${route}`,
+      );
+    }
   }
 });
