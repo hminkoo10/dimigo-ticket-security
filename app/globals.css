@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --ink-950: #050b13;
+  --ink-900: #07111f;
+  --ink-850: #0a1726;
+  --ink-800: #102033;
+  --paper: #f3f1e8;
+  --paper-muted: #a9b2bd;
+  --signal: #b7ff4a;
+  --signal-strong: #8eea16;
+  --risk: #ff6b5f;
+  --cyan: #66d8ff;
+  --line: rgba(220, 235, 246, 0.14);
+  --app-font-sans: "Pretendard Variable", Pretendard, SUIT, "Noto Sans KR",
+    "Apple SD Gothic Neo", Inter, system-ui, sans-serif;
+  --app-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --font-geist-sans: var(--app-font-sans);
+  --font-geist-mono: var(--app-font-mono);
+}
+
+@theme inline {
+  --color-background: var(--ink-900);
+  --color-foreground: var(--paper);
+  --font-sans: var(--app-font-sans);
+  --font-mono: var(--app-font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--ink-900);
+  color: var(--paper);
+  font-family: var(--app-font-sans);
+  text-rendering: geometricPrecision;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--ink-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
