@@ -42,9 +42,3 @@ $env:NEXT_PUBLIC_SITE_URL = "https://example.github.io/sample-repo"
 npm run build:pages
 node --test tests/pages-export.test.mjs
 ```
-
-## GitHub Pages 배포
-
-저장소의 **Settings → Pages → Source**를 **GitHub Actions**로 선택합니다. `main` 브랜치에 push하거나 `Deploy to GitHub Pages` 워크플로를 수동 실행하면 `.github/workflows/deploy-pages.yml`이 `out/` 정적 사이트를 배포합니다.
-
-워크플로는 GitHub가 제공하는 사이트 URL과 저장소 하위 경로를 빌드에 자동 반영합니다. 모든 공개 경로와 내부 링크도 해당 하위 경로 아래에 정적으로 생성됩니다. 일반 `npm run build`는 기존 Sites/Cloudflare 구성을 유지하고, `npm run build:pages`만 Next.js 정적 export를 사용합니다.
